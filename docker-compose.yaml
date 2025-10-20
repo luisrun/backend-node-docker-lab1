@@ -1,0 +1,58 @@
+# DockerCompose - Laboratorio 1  - Luis Romero
+name: backend-node-docker-lab1
+
+services:
+  db:
+    image: mysql:9.4
+    container_name: lab1-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.50"
+          memory: 1G 
+        reservations:
+          cpus: "0.50" 
+          memory: 512M
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/luisrun/backend-node-docker-lab1:lab-1
+    container_name: lab1-app
+    restart: always
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: 3306
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE}
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.75"   
+          memory: 512M 
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+
+volumes:
+  mysql_data:
+    name: mysql_data

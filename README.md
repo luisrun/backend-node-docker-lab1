@@ -96,3 +96,23 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+# Readme.md - Laboratorio 1  - Luis Romero
+
+# Estructura Fichero .env
+
+DB_HOST=db
+MYSQL_ROOT_PASSWORD=
+MYSQL_USER=
+MYSQL_PASSWORD=
+MYSQL_DATABASE=
+
+# Instrucciones
+
+  # Crear usuarios
+
+curl -X POST http://localhost:3000/users -H "Content-Type: application/json" -d '{"nombre":"Carlos López","edad":28}'
+
+# Prueba de funcionamiento
+ http://localhost:3000/users
+ 
